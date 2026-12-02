@@ -4,7 +4,7 @@
 
 ## Pitch
 
-A 2D top-down action-strategy game about the rise of the Ottoman beylik, from
+A 3D action-strategy game with a high-angle third-person camera, about the rise of the Ottoman beylik, from
 Ertuğrul's arrival on the Seljuk–Byzantine frontier (c. 1230s) to Osman's
 victory at Bapheus (1302), with a later expansion through the capture of Bursa
 (1326). You ride as a Turkmen horse archer, defend your tribe's camp in
@@ -39,13 +39,16 @@ real time, and between battles grow a nomad camp into a small principality.
 |---|---|---|
 | Chapters | 6, one battle each | 3 acts, ~20 battles, branching map between battles |
 | Units | 4 enemy types, 1 ally type | ~12 enemy types, 4–5 ally types (archers, cavalry, dervish healers) |
-| Camp | Upgrade menu | Placeable buildings (tents, pens, palisade, smithy) on the battlefield |
+| Camp | Upgrade menu; the palisade appears in 3D | Placeable buildings (yurts, pens, palisade, smithy) on the battlefield |
 | Hero | Bow + sword | Skill tree, horses with stats, gear |
-| Art | Shapes drawn in code | Hand-drawn or pixel art sprites, commissioned or self-made |
+| Art | Low-poly placeholder models built from primitives in code | Stylised low-poly 3D models (made in Blender, or bought packs with a commercial licence) with proper animation |
 | Audio | None | Original score using period instruments (kopuz, ney, davul) |
 | Modes | Campaign | Campaign + endless survival + Steam achievements |
 
-## Engine: Godot 4
+## Engine: Godot 4 (3D)
+
+Why 3D works here: it looks better in Steam screenshots and trailers, and horse riding reads well in 3D. To keep it shippable for one person, the art style is stylised low-poly (simple shapes, flat colours) rather than realistic. Realistic characters and animation are the most expensive part of game development.
+
 
 - Free and open source (MIT). No royalties or revenue share, which matters for
   a commercial Steam release.
@@ -63,7 +66,7 @@ The game must **not** use their invented characters (for example the series'
 companions and villains), actors' faces, dialogue, music, logos, titles,
 costume designs or the series' visual look. Valve removes games that infringe,
 and the rights holder could file a DMCA claim. Everything in this repository is
-original: the art is drawn in code, the text is written from the historical
+original: the 3D models are built from primitives in code, the text is written from the historical
 record, and there is no third-party audio.
 
 Rules going forward:
