@@ -1,0 +1,24 @@
+; Engine configuration file.
+; Open this folder with Godot 4.3 or newer (https://godotengine.org).
+
+config_version=5
+
+[application]
+
+config/name="Frontier Beylik"
+config/description="Defend and grow a frontier camp from Ertugrul's arrival to Osman's victory at Bapheus (c. 1230-1302)."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=2
