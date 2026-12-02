@@ -75,6 +75,8 @@ func _build(s: float) -> void:
 
 
 func tick(delta: float) -> void:
+	if dead:
+		return
 	hurt_flash = maxf(hurt_flash - delta, 0.0)
 	attack_anim = maxf(attack_anim - delta, 0.0)
 

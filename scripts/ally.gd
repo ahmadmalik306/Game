@@ -40,6 +40,8 @@ func _ready() -> void:
 
 
 func tick(delta: float) -> void:
+	if dead:
+		return
 	attack_cd = maxf(attack_cd - delta, 0.0)
 	swing = maxf(swing - delta, 0.0)
 	hurt_flash = maxf(hurt_flash - delta, 0.0)

@@ -272,6 +272,9 @@ func _start_wave() -> void:
 	spawn_queue.clear()
 	var groups: Dictionary = w["groups"]
 	for kind in groups:
+		if not C.ENEMY_TYPES.has(kind):
+			push_error("Chapter %d lists unknown enemy type '%s'" % [wave_index + 1, kind])
+			continue
 		if kind == "champion":
 			continue
 		for i in int(groups[kind]):
@@ -350,6 +353,8 @@ func _buy(id: String) -> void:
 	for candidate in UPGRADES:
 		if candidate["id"] == id:
 			u = candidate
+	if u.is_empty() or not _can_buy(id):
+		return
 	var cost := _cost(u)
 	if silver < cost:
 		return
@@ -403,17 +408,21 @@ func _process(delta: float) -> void:
 
 func _update_camera(delta: float) -> void:
 	var target: Vector3
+	var offset: Vector3
 	if state == State.TITLE:
 		title_angle += delta * 0.08
 		camera.position = Vector3(sin(title_angle) * 34.0, 16.0, cos(title_angle) * 34.0)
 		camera.look_at(Vector3(0, 1.5, 0))
 		return
 	if state == State.BATTLE and player != null:
-		target = player.position + CAM_OFFSET * cam_zoom
+		offset = CAM_OFFSET * cam_zoom
+		target = player.position + offset
 	else:
-		target = C.CAMP_POS + Vector3(0, 0, 3) + CAM_OFFSET * 0.85
+		offset = CAM_OFFSET * 0.85
+		target = C.CAMP_POS + Vector3(0, 0, 3) + offset
 	camera.position = camera.position.lerp(target, 1.0 - exp(-5.0 * delta))
-	camera.look_at(camera.position - CAM_OFFSET)
+	# Keep a fixed viewing angle, aimed at the focus point for this zoom level.
+	camera.look_at(camera.position - offset)
 
 
 func _update_battle(delta: float) -> void:
