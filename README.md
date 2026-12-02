@@ -1,10 +1,10 @@
 # Frontier Beylik (working title)
 
-A 2D action-strategy game about the rise of the Ottoman beylik, from Ertuğrul's
+A 3D action-strategy game about the rise of the Ottoman beylik, from Ertuğrul's
 frontier camp (c. 1230s) to Osman's victory at Bapheus (1302). Built with
 [Godot 4](https://godotengine.org) for release on Steam.
 
-This is a first playable prototype. All art is drawn in code as placeholders.
+This is a first playable prototype. All 3D models are low-poly placeholders built from primitive shapes in code.
 See [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md) for the full concept, scope and
 the plan for Steam.
 
@@ -23,12 +23,13 @@ the plan for Steam.
 | Aim | Mouse |
 | Shoot bow | Left click (hold to keep shooting) |
 | Sword sweep | Space or right click |
+| Zoom camera | Mouse wheel |
 | Fullscreen | F11 |
 
 ## How to play
 
 Defend the camp in the middle of the map through six chapters. Enemies try to
-reach the tents; if the camp's health ring runs out, you lose. If the hero is
+reach the tents; if the camp's health bar (top left) runs out, you lose. If the hero is
 wounded he returns to the tents after a few seconds. Between chapters, spend
 silver to recruit Alps (warriors who guard the tents) and improve your bow,
 horse and palisade. In chapter 4 Ertuğrul dies and you continue as Osman.
@@ -38,7 +39,8 @@ horse and palisade. In chapter 4 Ertuğrul dies and you continue as Osman.
 ```
 project.godot        Godot project settings
 scenes/main.tscn     The only scene; everything else is built in code
-scripts/main.gd      Game flow, spawning, UI and drawing of the map
+scripts/main.gd      Game flow, spawning, UI, camera, terrain and camp
+scripts/models.gd    Builds the placeholder 3D models (horse, riders, yurts, trees)
 scripts/player.gd    The mounted hero
 scripts/enemy.gd     Raiders, garrison soldiers, archers, the champion
 scripts/ally.gd      Alp warriors who guard the camp
